@@ -1,0 +1,98 @@
+/* ==========================================================================
+   ESTILOS DE SECCIÓN HABILIDADES (Skills.module.css)
+   ========================================================================== */
+
+.skills {
+  padding: var(--space-20) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Grid de categorías */
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+.categoryCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.categoryCard:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateY(-3px);
+}
+
+.categoryHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.categoryTitle {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.categoryIcon {
+  color: var(--color-accent);
+}
+
+.categoryDescription {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Lista de chips / badges de tecnologías */
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin-top: auto;
+}
+
+.skillItem {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  background-color: rgba(10, 15, 29, 0.8);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.skillItem:hover {
+  color: var(--color-accent);
+  border-color: rgba(56, 189, 248, 0.4);
+  background-color: var(--color-accent-subtle);
+}
+
+.bullet {
+  color: var(--color-accent);
+  font-size: 0.8em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}

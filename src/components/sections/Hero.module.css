@@ -1,0 +1,193 @@
+/* ==========================================================================
+   ESTILOS DE SECCIÓN HERO (Hero.module.css)
+   ========================================================================== */
+
+.hero {
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+  padding: var(--space-12) 0 var(--space-16);
+  position: relative;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* Columna de texto */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+/* Badge de disponibilidad */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.85rem;
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-success);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-success);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+/* Saludo inicial */
+.greeting {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  color: var(--color-accent);
+}
+
+/* Título principal de gran impacto */
+.title {
+  font-size: var(--font-size-5xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.roleHighlight {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  margin-top: var(--space-1);
+}
+
+/* Bajada o resumen de presentación */
+.description {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 580px;
+}
+
+/* Grupo de botones de llamada a la acción */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Columna de la tarjeta técnica / Terminal visual */
+.visualCol {
+  position: relative;
+}
+
+.terminalCard {
+  background-color: #0b111e;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.terminalHeader {
+  background-color: #121929;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.terminalDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dotRed { background-color: #f87171; }
+.dotYellow { background-color: #fbbf24; }
+.dotGreen { background-color: #34d399; }
+
+.terminalTitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-left: var(--space-2);
+}
+
+.terminalBody {
+  padding: var(--space-5);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+.codeComment { color: var(--color-text-muted); }
+.codeKeyword { color: #f472b6; }
+.codeVar { color: #38bdf8; }
+.codeString { color: #34d399; }
+.codeProperty { color: #a5b4fc; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .visualCol {
+    max-width: 520px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--space-8) 0 var(--space-12);
+  }
+
+  .title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .description {
+    font-size: var(--font-size-base);
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .actions a,
+  .actions button {
+    width: 100%;
+  }
+}

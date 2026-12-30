@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="800" height="480" rx="16" fill="url(#bgGrad1)" />
+  <rect x="20" y="20" width="760" height="440" rx="12" fill="#0b0f19" stroke="#1e293b" stroke-width="2" />
+  
+  <!-- Window Header -->
+  <rect x="20" y="20" width="760" height="48" rx="12" fill="#131c31" />
+  <circle cx="50" cy="44" r="6" fill="#ef4444" />
+  <circle cx="70" cy="44" r="6" fill="#f59e0b" />
+  <circle cx="90" cy="44" r="6" fill="#10b981" />
+  <text x="400" y="49" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">api-gateway-service :: queue-worker (Redis + BullMQ)</text>
+
+  <!-- Flow Nodes -->
+  <!-- Client Node -->
+  <rect x="60" y="160" width="140" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+  <text x="130" y="195" fill="#f8fafc" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">REST / HTTP</text>
+  <text x="130" y="220" fill="#38bdf8" font-family="monospace" font-size="12" text-anchor="middle">Client Requests</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 200 200 L 290 200" stroke="url(#cyanLine)" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+
+  <!-- Gateway Node -->
+  <rect x="300" y="130" width="180" height="140" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2" />
+  <text x="390" y="170" fill="#f8fafc" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle">API Gateway</text>
+  <text x="390" y="195" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">Rate Limiter (Token Bucket)</text>
+  <text x="390" y="215" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">JWT Auth Verifier</text>
+  <text x="390" y="240" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">Latency: ~1.8ms</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 480 200 L 580 200" stroke="url(#cyanLine)" stroke-width="3" stroke-dasharray="6,4" />
+
+  <!-- Queue / Worker Node -->
+  <rect x="590" y="140" width="150" height="120" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+  <text x="665" y="180" fill="#f8fafc" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">Task Queue</text>
+  <text x="665" y="205" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">BullMQ Worker</text>
+  <text x="665" y="225" fill="#94a3b8" font-family="monospace" font-size="12" text-anchor="middle">Redis Cluster</text>
+  <text x="665" y="245" fill="#34d399" font-family="monospace" font-size="11" text-anchor="middle">● 10k ops/sec</text>
+
+  <!-- Status Bar at bottom -->
+  <rect x="60" y="340" width="680" height="80" rx="8" fill="#131c31" stroke="#334155" stroke-width="1" />
+  <text x="80" y="375" fill="#94a3b8" font-family="monospace" font-size="13">> STATUS: ALL SYSTEMS OPERATIONAL</text>
+  <text x="80" y="400" fill="#38bdf8" font-family="monospace" font-size="12">> Throughput: 14,200 req/min | Error Rate: 0.001% | Resiliency: Circuit Breaker ON</text>
+</svg>

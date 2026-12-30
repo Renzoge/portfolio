@@ -1,0 +1,107 @@
+/* ==========================================================================
+   ESTILOS DE BOTÓN (Button.module.css)
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Tamaños */
+.sm {
+  padding: 0.4rem 0.85rem;
+  font-size: var(--font-size-xs);
+}
+
+.md {
+  padding: 0.65rem 1.25rem;
+  font-size: var(--font-size-sm);
+}
+
+.lg {
+  padding: 0.85rem 1.75rem;
+  font-size: var(--font-size-base);
+}
+
+/* Variante Primaria: Fondo Cyan brillante con texto oscuro de alto contraste */
+.primary {
+  background-color: var(--color-accent);
+  color: #050b14;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+}
+
+.primary:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+}
+
+.primary:active {
+  transform: translateY(0);
+}
+
+/* Variante Secundaria: Fondo de superficie sutil */
+.secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.secondary:hover {
+  background-color: var(--color-surface-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Variante Outline: Solo borde y texto con acento */
+.outline {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+  transform: translateY(-2px);
+}
+
+/* Variante Ghost: Sin borde, ideal para acciones terciarias */
+.ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.ghost:hover {
+  color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estado deshabilitado */
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Ícono */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15em;
+}

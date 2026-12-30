@@ -1,0 +1,54 @@
+/* ==========================================================================
+   ESTILOS DE SECTION TITLE (SectionTitle.module.css)
+   ========================================================================== */
+
+.wrapper {
+  margin-bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.centered {
+  text-align: center;
+  align-items: center;
+}
+
+/* Etiqueta técnica superior (estilo monospace // 01. proyectos) */
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  display: inline-block;
+}
+
+/* Título principal de la sección */
+.title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Subtítulo o descripción opcional */
+.subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  max-width: 650px;
+  line-height: 1.6;
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .wrapper {
+    margin-bottom: var(--space-8);
+  }
+}
